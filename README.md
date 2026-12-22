@@ -16,6 +16,48 @@ Every file has a fixed web address you can download it from:
 https://raw.githubusercontent.com/Northeast-Childrens-Dentistry/necd-wallpapers/main/<size>/<name>.png
 ```
 
+## Cheat sheet
+
+```bash
+cd ~/Documents/Dev/Distro\ Creation/necd-wallpapers && git pull
+
+# One-time setup (Arch)
+sudo pacman -S chromium python-pillow python-numpy python-scipy ffmpeg
+
+# New wallpaper: a background colour plus any image (saved as NECD-<Name>)
+python3 make-wallpapers.py add Wemby --bg black --art ~/Downloads/wemby.png
+python3 make-wallpapers.py add Wemby --bg "#0b1f3a" --art ~/Downloads/wemby.png --no-logos  # change it
+xdg-open 1920x1080/NECD-Wemby.png                                                        # check it
+python3 make-wallpapers.py remove Wemby                                                  # delete it
+
+# Re-render the brand set after changing art in src/ (then look at contact-sheet.png)
+python3 make-wallpapers.py
+
+# Publish: Windows PCs can download it as soon as you push. necdos needs a release:
+git add -A && git commit -m "Add NECD-Wemby" && git push
+gh release list --limit 1                      # find the last tag, then go one higher
+gh release create v1.1.0 --generate-notes
+```
+
+**After a release:** Renovate opens a PR in necdos that changes `NECD_WALLPAPERS=` in
+`build_files/build.sh`. It merges itself when the build passes, and PCs pick it up at the
+next update. If no PR shows up within a day, change that line to the new tag yourself
+and open the PR.
+
+**On a Windows PC:** paste the PowerShell block under
+[Windows PowerShell](#windows-powershell) below, with the wallpaper name changed.
+
+**Where things live**
+
+| Path | What it is |
+|---|---|
+| `make-wallpapers.py` | the generator: layouts in `SCENES`, colour names in `COLORS` |
+| `src/` | approved brand art; `src/custom/` holds the images for one-off wallpapers |
+| `custom.json` | list of one-off wallpapers, so a full re-render rebuilds them |
+| `1920x1080/`, `3840x2160/` | flat PNG files for Windows and direct download (generated) |
+| `share/` | what necdos copies into `/usr/share` (generated) |
+| necdos `build_files/build.sh` | `NECD_WALLPAPERS=vX.Y.Z` picks which release goes into the image |
+
 ## Linux / macOS terminal
 
 Download one wallpaper:
