@@ -167,3 +167,11 @@ gh release create v1.1.0 --generate-notes
 
 Renovate then opens a PR in necdos that bumps to the new tag. Windows downloads come from
 `main` and update as soon as you push.
+
+## Font
+
+Generating wallpapers needs `src/macan-regular.woff2`, which is licensed and kept in the private `necd-fonts` repo. Fetch it once:
+
+```
+gh api -H "Accept: application/vnd.github.raw" repos/Northeast-Childrens-Dentistry/necd-fonts/contents/web/macan-regular.woff2 > src/macan-regular.woff2
+```
